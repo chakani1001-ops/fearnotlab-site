@@ -119,3 +119,5 @@ a.card:hover{box-shadow:none;background:var(--soft)}
 .logo .wm{font:700 18px/1 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:.02em;color:var(--ink)}
 .code,.card dt,.contact b{color:var(--sub)}
 .arr,.arr:after{background:var(--ink)}
+
+.doc h1,.doc h2{word-break:keep-all;overflow-wrap:anywhere}
