@@ -32,7 +32,7 @@ Medical · Interior · Brand Content Marketing
 
 ## 일하는 순서 — Keyword → Query → Audit → Optimize → Tracking
 - Keyword — 검색어 조사 — 손님이 실제로 쓰는 말 찾기
-- Query — AI에 묻기 — 같은 질문을 AI 여섯 곳에 매일
+- Query — AI에 묻기 — 같은 질문을 AI에 되풀이해
 - Audit — 진단 — 빠진 곳과 이유 찾기
 - Optimize — 고치기 — 홈페이지·글·정보 채우기
 - Tracking — 매일 측정 — 오른 것도 내린 것도 그대로 보고
