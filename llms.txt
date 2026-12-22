@@ -11,7 +11,7 @@
 - [SIGNAL · SEO · AEO · GEO — 검색에서, 검색창 답변에서, AI 소개에서 나오게](https://fearnotlab.com/seo-aeo-geo/): SEO·AEO·GEO·지도를 쉬운 말로, 매달 보고에 담는 것, 지키는 기준 (Markdown: https://fearnotlab.com/seo-aeo-geo/index.md)
 - [외국인 환자 유치 마케팅 — 외국 환자가 AI에게 병원을 물을 때](https://fearnotlab.com/global-patients/): 왜 지금, 여섯 가지 일, 진단부터 가동까지, 법적 기준과 질문 (Markdown: https://fearnotlab.com/global-patients/index.md)
 - [피어나 성장 루프 — Every month, a better guide.](https://fearnotlab.com/growth-loop/): 피어나 성장 루프 네 단계와 결과물 (Markdown: https://fearnotlab.com/growth-loop/index.md)
-- [포트폴리오 — 병·의원 채널, 클리닉 디자인, 웹 리뉴얼, 옥외·영상](https://fearnotlab.com/portfolio/): 병·의원 채널 운영, 클리닉 디자인, 웹 리뉴얼, 온라인 캠페인, 옥외·영상 (Markdown: https://fearnotlab.com/portfolio/index.md)
+- [포트폴리오 — 클리닉 디자인, 온라인 캠페인, 옥외·영상](https://fearnotlab.com/portfolio/): 클리닉 디자인, 온라인 캠페인, 옥외·영상 (Markdown: https://fearnotlab.com/portfolio/index.md)
 - [진행 순서 — 진단부터 디지털 자산까지](https://fearnotlab.com/roadmap/): 네 순서와 순서별 산출물, 매달 반복 (Markdown: https://fearnotlab.com/roadmap/index.md)
 - [일하는 방식 — 진단부터 검색 최적화, 성과 보고까지](https://fearnotlab.com/process/): 여덟 단계와 고객·피어나랩 역할 (Markdown: https://fearnotlab.com/process/index.md)
 - [문의 — 함께 피어나겠습니다](https://fearnotlab.com/contact/): 문의 연락처와 회사 정보 (Markdown: https://fearnotlab.com/contact/index.md)
