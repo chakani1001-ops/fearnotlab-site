@@ -562,7 +562,8 @@ th:first-child{width:34%;text-align:left;padding-left:0}.us{color:var(--red);fon
 .bars i{display:block;height:clamp(12px,1.2vw,20px);background:#0E0B0B14;margin-top:10px}.bars i::before{content:"";display:block;height:100%;width:var(--w);background:var(--red)}.bars .z b{color:var(--red)}
 .h{display:inline-block;min-width:56px;padding:0 8px;font-weight:800;font-size:16px;line-height:34px;text-align:center;font-variant-numeric:tabular-nums}.h1{background:#F6D3D4}.h2{background:var(--red);color:#fff}.h0{color:var(--mut);font-weight:600}
 #lad em{font:700 max(.42em,16px)/1.2 var(--ko);letter-spacing:-.02em;margin-left:.6em;white-space:nowrap;color:var(--mut)}#lad .me em{color:#fff}
-summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:5px}#ckd{margin-top:34px}#ck li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) 5.5em;gap:4px 3vw;padding:12px 0;border-top:1px solid #0E0B0B26}#ck b{font-weight:800;font-size:inherit;margin:0}#ck em{font-style:normal;font-weight:700;text-align:right}#ck .fix em{color:var(--press)}
+summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:5px}#ckd{margin-top:34px}#ck li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) 5.5em;gap:4px 3vw;padding:12px 0;border-top:1px solid #0E0B0B26}#ver .f1{font-size:clamp(26px,3.3vw,60px);letter-spacing:-.055em;font-weight:800;line-height:1.35;margin-bottom:clamp(28px,3vw,54px);text-wrap:balance}#ver th:first-child{width:20%}#ver tbody small{display:block;font-size:15px;font-weight:600;color:var(--mut);letter-spacing:0}#ver td.us{background:none}@media(max-width:820px){#ver td.us{background:none}#ver th:first-child{width:auto}}
+#ck b{font-weight:800;font-size:inherit;margin:0}#ck em{font-style:normal;font-weight:700;text-align:right}#ck .fix em{color:var(--press)}
 #ans article{border-top:1px solid #0E0B0B26;padding:clamp(18px,2vw,34px) 0}#ans h5{font-size:clamp(20px,2vw,34px);letter-spacing:-.045em;line-height:1.35;font-weight:800}#ans small{display:block;font-size:15px;color:var(--mut);font-weight:600;margin:6px 0 12px}#ans blockquote{max-width:46em;white-space:pre-line}#ans mark{background:var(--red);color:#fff;padding:0 .15em}
 #why[hidden]+#gap{background:#fff}#why[hidden]+#gap .slot{background:var(--soft)}
 .steps{margin-top:16px;font-size:16px;font-weight:600;color:var(--mut);letter-spacing:0}.steps li{padding:3px 0}
@@ -594,6 +595,7 @@ tr{border-top:1px solid #0E0B0B26;padding:16px 0}tbody th{border:0;padding:0 0 8
 <header id="top"><p class="w"><b id="nm"></b><span id="kd"></span><span id="md"></span></p><h3 id="hl" style="margin-top:clamp(28px,4vw,64px)"></h3><div class="two"><div><p class="n" id="n1"></p><p id="l1"></p></div><div><p class="n" id="n2"></p><p id="l2"></p></div></div><dl id="co"></dl></header>
 <section class="s" id="fair"><h4>질문을 고르면 숫자가 달라집니다</h4><div class="vs"><div><p id="f1t"></p><p class="v" id="f1n"></p></div><div class="all"><p id="f2t"></p><p class="v" id="f2n"></p></div></div><p class="f1" id="f3">우리는 안 나오는 질문까지 묻습니다</p></section>
 <section class="s" id="pos"><h4>지금 여기에 있습니다</h4><div class="tabs" id="tabs"></div><ol id="lad"></ol><p class="note" id="ln"></p></section>
+<section class="s" id="ver"><h4>경쟁사와 어디서 갈리나</h4><p class="f1" id="vl"></p><table><thead id="vh"></thead><tbody id="vb"></tbody></table><p class="note">질문에 AI가 한 답 가운데 이름이 나온 답의 수입니다. 가장 많이 나온 곳을 빨간색으로 표시했습니다</p></section>
 <section class="s" id="cutq"><h4>어디서 끊기나</h4><div class="bars" id="bars"></div></section>
 <section class="s" id="type"><h4 id="tyh"></h4><ol id="tys"></ol></section>
 <section class="s" id="cmp"><h4>같은 질문, 누가 나왔나</h4><p class="key"><span><i class="m ai" style="font-style:normal">AI</i>AI가 추천한 곳</span><span><i class="m se" style="font-style:normal">검색</i>네이버 검색 첫 화면에 나온 곳</span></p><table><thead id="th"></thead><tbody id="tb"></tbody></table><p class="note" id="nt"></p></section>
@@ -666,11 +668,12 @@ const SAMPLE={name:'우리 스튜디오',kind:'프로필 사진 스튜디오',ma
  count:[['A 스튜디오',31],['C 스튜디오',22],['B 스튜디오',19],['우리 스튜디오',16],['E 스튜디오',9],['D 스튜디오',4]],total:48,asked:6,
  srcs:[['블로그 후기',21],['지도',12],['홈페이지',7],['기사',3]],
  co:[['하는 일','프로필 사진, 헤어 메이크업'],['지역','우리 동네'],['찾은 곳','네이버 지도, 홈페이지']],
+ versus:{names:['우리 스튜디오','A 스튜디오','B 스튜디오','C 스튜디오','D 스튜디오','E 스튜디오'],rows:[['우리 동네',16,[12,13,11,8,3,3]],['옆 동네',24,[4,14,8,10,1,6]],['시 전체',8,[0,4,0,4,0,0]]]},
  rivals:['A 스튜디오','B 스튜디오','C 스튜디오','D 스튜디오','E 스튜디오'],
  /* q: 질문 / ai: AI 답이 떴는지 / m: 우리, 비슷한 곳 다섯 순서로 AI(a)·검색(s)·광고(d) */
  q:[{q:'우리 동네 프로필 사진 잘 찍는 스튜디오 추천해 줘',w:'추천',t:8,n:[7,8,5,6,0,3],rank:['A 스튜디오','우리 스튜디오','C 스튜디오','E 스튜디오']},{q:'우리 동네 프로필 사진 스튜디오 비교해 줘',w:'비교',t:8,n:[5,5,6,2,3,0]},{q:'옆 동네 프로필 사진 스튜디오 추천해 줘',w:'추천',t:8,n:[4,6,4,5,1,2],rank:['A 스튜디오','C 스튜디오','B 스튜디오','우리 스튜디오']},{q:'옆 동네 프로필 사진 후기 좋은 곳 알려줘',w:'후기',t:8,n:[0,5,4,3,0,4],rank:['B 스튜디오','A 스튜디오','E 스튜디오']},{q:'옆 동네 프로필 사진 비용 얼마야?',w:'비용',t:8,n:[0,3,0,2,0,0],rank:['A 스튜디오','C 스튜디오']},{q:'우리 시에서 프로필 사진 제일 잘 찍는 곳 알려줘',w:'추천',t:8,n:[0,4,0,4,0,0]}],
  todo:'옆 동네 질문에 답하는 홈페이지 쪽부터 만듭니다',
- how:[['SIGNAL','옆 동네 질문에서 이름이 사라집니다','그 질문을 제목으로 한 홈페이지 쪽을 만들고, AI가 읽는 표시를 넣습니다'],['EDITION','비용과 후기 질문이 비어 있습니다','손님이 묻는 말에 바로 답하는 블로그, 카페, 칼럼, 기사를 씁니다'],['STUDIO','영상으로 답한 질문이 없습니다','만드는 과정과 결과를 유튜브와 숏폼으로 찍고 올립니다'],['CASTING','우리 이름을 말하는 사람이 적습니다','배우, 아나운서, 인플루언서, 코미디언, 미스코리아, 셀러브리티을 섭외해 함께 찍습니다']],
+ how:[['SIGNAL','옆 동네 질문에서 이름이 사라집니다','그 질문을 제목으로 한 홈페이지 쪽을 만들고, AI가 읽는 표시를 넣습니다'],['EDITION','비용과 후기 질문이 비어 있습니다','손님이 묻는 말에 바로 답하는 블로그, 카페, 칼럼, 기사를 씁니다'],['STUDIO','영상으로 답한 질문이 없습니다','만드는 과정과 결과를 유튜브와 숏폼으로 찍고 올립니다'],['CASTING','우리 이름을 말하는 사람이 적습니다','배우, 아나운서, 인플루언서, 코미디언, 미스코리아, 셀러브리티를 섭외해 함께 찍습니다']],
  fix:[['AI가 읽는 표시','없음','상호, 주소, 하는 일, 전화, 여는 시간 넣기'],['첫 화면 제목','지역 이름이 없음','지역과 하는 일을 제목에'],['질문에 답하는 쪽','없음','빈 질문을 제목으로, 첫 문장에서 답하기']]};
 const jump=e=>{e.focus({preventScroll:true});e.scrollIntoView({block:'start',behavior:calm?'auto':'smooth'})};
 $('#word').hidden=!opt.word;
@@ -719,10 +722,16 @@ function draw(d){
   const lad=k=>{const x=rk[k];[...$('#tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));$('#ln').textContent=x.f;
     $('#lad').innerHTML=x.l.map(([n,c],i)=>`<li class="${n===d.name?'me in':''}"><i>${c?x.l.findIndex(y=>y[1]===c)+1:i+1}</i><span>${esc(n)}${c?`<em>${c}</em>`:''}</span></li>`).join('')+(x.l.some(([n])=>n===d.name)?'':`<li class="me"><i>없음</i><span>${esc(d.name)}</span></li>`)};
   show('#pos',rk.length);$('#tabs').innerHTML=rk.map(x=>`<button type="button">${esc(x.t)}</button>`).join('');[...$('#tabs').children].forEach((b,i)=>b.onclick=()=>lad(i));if(rk.length)lad(0);
-  $('#bars').innerHTML=bars('지역을 넓히면',d.zone)+bars('질문 종류마다',d.cat)+bars('AI마다',d.ais);show('#cutq',$('#bars').innerHTML);
+  $('#bars').innerHTML=bars('지역을 넓히면',d.zone)+bars('질문 종류마다',d.cat)+bars('AI마다',d.ais);show('#cutq',(d.zone?.length||0)+(d.cat?.length||0)+(d.ais?.length||0)>1);
+  /* 지역과 질문 종류마다 우리와 비교한 곳이 나온 답의 수. versus:{names,rows:[[칸,답 수,[이름마다 나온 수]]]} */
+  const v=d.versus,vn=v?all.filter(n=>v.names.includes(n)):[],vr=v?v.rows.map(([l,t,a])=>[l,t,vn.map(n=>a[v.names.indexOf(n)])]):[];show('#ver',vn.length>1&&vr.length);
+  if(vn.length>1&&vr.length){const jo=w=>{const c=w.charCodeAt(w.length-1)-44032;return w+(c>=0&&c<11172&&c%28?'은':'는')},lost=vr.find(([,t,a])=>t>=6&&!a[0]&&Math.max(...a));
+    show('#vl',lost);if(lost){const top=Math.max(...lost[2]);$('#vl').textContent=`「${lost[0]}」 질문의 답 ${lost[1]}개 중 ${jo(vn[lost[2].indexOf(top)])} ${top}개, ${jo(d.name)} 0개에 나옵니다`}
+    $('#vh').innerHTML='<tr><th scope="col">질문</th>'+vn.map((n,i)=>`<th scope="col" class="${i?'':'us'}">${esc(n)}</th>`).join('')+'</tr>';
+    $('#vb').innerHTML=vr.map(([l,t,a])=>{const top=Math.max(...a);return `<tr><th scope="row">${esc(l)}<small>답 ${t}개</small></th>${a.map((x,i)=>`<td data-n="${esc(vn[i])}" class="${i?'':'us'}${x?'':' no'}"><span><i class="h ${!x?'h0':x===top?'h2':'h1'}" style="font-style:normal">${x}</i></span></td>`).join('')}</tr>`}).join('')}
   $('#th').innerHTML='<tr><th scope="col">질문</th>'+all.map((n,i)=>`<th scope="col" class="${i?'':'us'}">${esc(n)}</th>`).join('')+'</tr>';
   $('#tb').innerHTML=d.q.map(x=>`<tr><th scope="row">${esc(x.q)}</th>${all.map((n,i)=>{const h=cell(x,i);return `<td data-n="${esc(n)}" class="${i?'':'us'}${h&&!h.includes('h0')?'':' no'}"><span>${h}</span></td>`}).join('')}</tr>`).join('');
-  show('.key',!cnt);$('#nt').textContent=d.note||(cnt?'같은 질문을 여러 번 물어 이름이 나온 답의 수입니다':'');show('#nt',$('#nt').textContent);
+  const riv=d.rivals.length;show('#cmp table',riv);$('#cmp h4').textContent=riv?'같은 질문, 누가 나왔나':'AI가 추천한 회사가 없습니다';show('#cmp',riv||d.note);show('.key',!cnt&&riv);$('#nt').textContent=d.note||(cnt?'같은 질문을 여러 번 물어 이름이 나온 답의 수입니다':'');show('#nt',$('#nt').textContent);
   show('#why',d.why?.length);$('#wl').textContent=d.lead||'';$('#ws').innerHTML=(d.why||[]).map(([n,a,b])=>`<li class="${n===d.name?'us':''}"><b>${esc(n)}</b><span><small>AI가 소개한 말</small>${a?esc(a):'AI 답에 없음'}</span><em><small>같은 화면의 글</small>${esc(b)}</em></li>`).join('');
   const gap=d.q.filter(none);show('#gap',gap.length);
   $('#slots').innerHTML=gap.map(x=>{const who=all.filter((n,i)=>i&&(x.n?x.n[i]:x.m[i].includes('a')));
