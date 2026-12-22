@@ -639,7 +639,7 @@ tr{border-top:1px solid #0E0B0B26;padding:16px 0}tbody th{border:0;padding:0 0 8
 </main>
 <script>
 /* 신청 보내기. 접수되면 true, 아니면 메일 앱에 내용을 채워 열고 false */
-const ENDPOINT="";
+const ENDPOINT="https://script.google.com/macros/s/AKfycbxj2WdJjNf2pABdhC1NyBJRQa0fz-i5OaxcELLw5am31L5AS400rsHLPG-_7Pfq4N3Ieg/exec";
 async function apply(kind,query,email,website=''){
   if(ENDPOINT)try{const r=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify({kind,query,email,website,agree:true})});if((await r.json()).ok)return true}catch(e){}
   location.href='mailto:ceo@fearnotlab.com?subject='+encodeURIComponent('['+kind+' 신청] '+query)+'&body='+encodeURIComponent('홈페이지 주소 또는 상호: '+query+'\n답변받을 이메일: '+email);
