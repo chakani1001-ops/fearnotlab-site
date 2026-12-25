@@ -91,6 +91,8 @@ body{background:#0E0B0B}.v[data-v=home]{animation:none;overflow-x:clip}
 @media(max-width:760px){.wm{font-size:16.2vw}}
 /* 폰: 맨 위 줄 굵게 */
 @media(max-width:600px){.nm,.dc a,.lb{font-weight:700}}
+/* 여는 장면이 걷히기 전에는 뒤 칸의 글, 꽃, 단추를 숨긴다. rd 는 움직임.js 의 play, stop 이 켜고 끈다 */
+html:not(.rd) :is(#top h1,.sc,#rs,.fx,.tb){visibility:hidden;transition:none}
 /* 폰 여는 장면: STUDIO 는 폭 안에 다 들어와 가운데 서고, SIGNAL 은 잘리지 않고, FEARNOT 세 줄은 화면 한가운데 */
 @media(max-width:760px){.f1{justify-content:center}.f1 b{font-size:28vw}.f1.on b{animation:f1p 1s cubic-bezier(.3,.7,.2,1) both}.f4 b{font-size:26vw}}@keyframes f1p{from{transform:translateX(100vw)}to{transform:none}}
 /* 폰: 진단 시작 단추도 ASK 옆에 */
@@ -283,8 +285,8 @@ cw.addEventListener('pointermove',cat,{passive:true});cw.addEventListener('point
 let ct0=0;const ce=t=>{requestAnimationFrame(ce);const d=Math.min(.1,(t-ct0)/1000),k=1-Math.exp(-7*d);ct0=t;cv.forEach(e=>{if(e._t)e._t.p=CP});if(CP[2]<.02&&cto[2]){CP[0]=cto[0];CP[1]=cto[1]}else{CP[0]+=(cto[0]-CP[0])*k;CP[1]+=(cto[1]-CP[1])*k}CP[2]+=(cto[2]-CP[2])*(1-Math.exp(-(cto[2]?6:2.4)*d))};requestAnimationFrame(ce)}
 nb.forEach((b,i)=>{const f=()=>{chold=performance.now()+7000;cs(i)};b.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&f());b.onclick=f});
 /* 첫 화면 앞머리: 이름이 지나가고 붉은 면이 장미로 모인다 */
-const fm=$('.fm0'),TM=[];let t0=calm?-1e9:performance.now(),film=false;const stop=()=>{if(!film)return;film=false;TM.forEach(clearTimeout);fm.classList.remove('on');$$('.f').forEach(e=>e.classList.remove('on'));tb.classList.remove('pa','hid')};
-const play=()=>{film=true;tb.classList.add('hid');TM.push(setTimeout(()=>tb.classList.remove('hid'),8300));fm.classList.add('on');const F=$$('.f'),S=[0,1400,3050,4500,5900,7250];t0=performance.now()+7350;S.forEach((s,i)=>TM.push(setTimeout(()=>{F.forEach((e,j)=>e.classList.toggle('on',j===i));tb.classList.toggle('pa',i===2)},s)));TM.push(setTimeout(stop,9000))};
+const fm=$('.fm0'),TM=[];let t0=calm?-1e9:performance.now(),film=false;const stop=()=>{if(!film)return;film=false;RD(true);TM.forEach(clearTimeout);fm.classList.remove('on');$$('.f').forEach(e=>e.classList.remove('on'));tb.classList.remove('pa','hid')};
+const RD=on=>document.documentElement.classList.toggle('rd',on);const play=()=>{film=true;RD(false);TM.push(setTimeout(RD,7250,true));tb.classList.add('hid');TM.push(setTimeout(()=>tb.classList.remove('hid'),8300));fm.classList.add('on');const F=$$('.f'),S=[0,1400,3050,4500,5900,7250];t0=performance.now()+7350;S.forEach((s,i)=>TM.push(setTimeout(()=>{F.forEach((e,j)=>e.classList.toggle('on',j===i));tb.classList.toggle('pa',i===2)},s)));TM.push(setTimeout(stop,9000))};
 const skip=()=>{if(film&&performance.now()<t0){t0=performance.now();stop()}};fm.onclick=skip;/* 로고를 누르면 여는 장면부터 다시 */$('.nm').addEventListener('click',()=>{if(!calm)setTimeout(()=>{if(now!=='home')return;stop();jump(0,0);void fm.offsetWidth;play()},60)});$('.sc').onclick=()=>{skip();jump($('#vi').offsetTop,1)};
 /* 스크롤에 맞춘 움직임. 시작과 끝 위치는 원본에서 잰 값과 같다 */
 const vi=$('#vi'),vl=$$('.vl'),DR=[6,-5,4],wk=$('#wk'),GA=[wk].map(w=>({w,tk:w.querySelector('.tk'),bw:w.querySelector('.bw'),wc:[...w.querySelectorAll('.wc')],d:0})),ct=$('#ct'),fo=$('.fo'),rw=$$('.rw'),touch=matchMedia('(hover:none)').matches;let W=innerWidth,Hh=innerHeight;
@@ -315,7 +317,7 @@ const mark=()=>{const h=lang==='ko'?key:key+'-'+lang;if(location.hash.slice(1)!=
 const go=()=>{let k=location.hash.slice(1);k={contact:'ask',diagnosis:'check'}[k]||k;const s=/^(?:(.*)-)?(ko|ja|en|tw|cn)$/.exec(k);if(s){k=s[1]||'home';if(s[2]!==lang)setLang(s[2],1)}key=V.includes(k)||IN[k]?k:'home';const[v,at]=IN[key]||[key],same=now===v,was=now;if(was==='home'&&v!=='home')homeY=scrollY;now=v;if(v!=='signal')hold(0);document.body.dataset.p=v;$('.fx').classList.remove('ed','no','dk');$$('.v').forEach(e=>e.hidden=e.dataset.v!==v);$$('.dc a').forEach(a=>{const on=a.getAttribute('href')==='#'+v;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});tb.classList.toggle('bk',v!=='home');tb.classList.remove('up');
 if(v!=='home')stop();fit();jump(at?$(at).getBoundingClientRect().top+scrollY-tb.offsetHeight:0,same);if(calm)TONE.redraw();mark();ly=scrollY};
 addEventListener('hashchange',go);addEventListener('resize',()=>{fit()});$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const k=a.getAttribute('href').slice(1);e.preventDefault();if(k===key)go();else location.hash=lang==='ko'?k:k+'-'+lang}));
-let sv0='ko';try{sv0=localStorage.getItem(LS)||'ko'}catch(e){}setLang(LG.includes(sv0)?sv0:'ko');go();if(now==='home'&&!calm&&scrollY<40)play();document.fonts&&document.fonts.ready.then(fit);
+let sv0='ko';try{sv0=localStorage.getItem(LS)||'ko'}catch(e){}setLang(LG.includes(sv0)?sv0:'ko');go();if(now==='home'&&!calm&&scrollY<40)play();else RD(true);document.fonts&&document.fonts.ready.then(fit);
 const lp=t=>{if(lenis)lenis.raf(t);frame(t);requestAnimationFrame(lp)};requestAnimationFrame(lp);
 }</script><script>/* EDITION: 대표가 준 시안의 코드 그대로(글과 상자는 화면에 이미 있는 것을 쓴다) */
 {const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
