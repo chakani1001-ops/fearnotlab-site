@@ -170,7 +170,7 @@ $("#next").onclick=()=>{if(S.step===1)confirm1();else if(S.step===2){go(3);measu
 $("#back").onclick=()=>go(S.step-1);
 $("#reset").onclick=()=>{$("#query").value="";go(0);$("#query").focus()};
 $("#call").addEventListener("submit",e=>{e.preventDefault();const p=$("#phone").value.replace(/\D/g,""),s=$("#sent");
- if(p.length<9||!$("#agree").checked){s.textContent=p.length<9?"전화번호를 다시 봐 주세요.":"동의해 주셔야 신청할 수 있습니다.";return}const b=$("#cbtn");if(b.disabled)return;b.disabled=true;SEND("진단",[S.name,S.area,S.kind||(S.cat&&S.cat.id),"전화 "+p].filter(Boolean).join(" / "),"ceo@fearnotlab.com").then(ok=>{s.textContent=ok?"신청을 받았습니다. 곧 연락드리겠습니다.":"접수되지 않았습니다. 010-8555-4768 또는 ceo@fearnotlab.com으로 연락해 주세요.";b.disabled=false})});const SEND=async(kind,query,email)=>{try{const r=await fetch("https://script.google.com/macros/s/AKfycbxj2WdJjNf2pABdhC1NyBJRQa0fz-i5OaxcELLw5am31L5AS400rsHLPG-_7Pfq4N3Ieg/exec",{method:'POST',body:JSON.stringify({kind,query,email,website:'',agree:true})});return !!(await r.json()).ok}catch(e){return false}};
+ if(p.length<9||!$("#agree").checked){s.textContent=p.length<9?"전화번호를 다시 봐 주세요.":"동의해 주셔야 신청할 수 있습니다.";return}const b=$("#cbtn");if(b.disabled)return;b.disabled=true;SEND({kind:"진단",name:S.name,area:S.area||"",category:S.kind||(S.cat&&S.cat.id)||"",phone:p}).then(ok=>{s.textContent=ok?"신청을 받았습니다. 곧 연락드리겠습니다.":"접수되지 않았습니다. 010-8555-4768 또는 ceo@fearnotlab.com으로 연락해 주세요.";b.disabled=false})});const SEND=async data=>{try{const r=await fetch("https://script.google.com/macros/s/AKfycbxj2WdJjNf2pABdhC1NyBJRQa0fz-i5OaxcELLw5am31L5AS400rsHLPG-_7Pfq4N3Ieg/exec",{method:'POST',body:JSON.stringify({...data,website:'',agree:true})});return !!(await r.json()).ok}catch(e){return false}};
 go(0);
 
 })();
