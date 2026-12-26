@@ -154,7 +154,7 @@ function measure(){const sel=[...S.on].sort((a,b)=>a-b).map(i=>S.pool[i]),names=
     const hit=hitOf(sel[r],a);if(hit){hits[a]++;rows[r]++}td.className=hit?"c got":"c no";td.textContent=hit?"나옴":"안 나옴";say(hit?el("b",{textContent:"이름이 나왔습니다"}):"이름이 없습니다");n++;bar.style.width=(100*n/total)+"%"}}
   if(me!==S.run)return;con.classList.add("end");now.textContent="예시입니다. 맡기시면 이 질문을 날마다 묻습니다.";$("#conn").textContent=total+" / "+total;
   const sum=hits.reduce((x,y)=>x+y,0),empty=sel.filter((x,i)=>!rows[i]);
-  v.replaceChildren(total+"번 물어 ",el("b",{textContent:sum+"번"})," "+S.name+" 이름이 나왔습니다");
+  v.replaceChildren("예시: "+total+"번 물으면 ",el("b",{textContent:sum+"번"})," "+S.name+" 이름이 나옵니다");
   const pct=x=>Math.round(100*x/sel.length),SHORT=["ChatGPT","네이버 AI","구글 AI 개요"];
   $("#rt").replaceChildren("AI의 추천에",el("br"),jo(S.name,"을","를"));$("#rcap").replaceChildren("질문을 물었을 때",el("br"),jo(S.name,"이","가")+" 나온 비율");$("#rbig").textContent=Math.round(100*sum/total);
   $("#rq").textContent="질문 "+sel.length+"개 × AI "+AIS.length+"곳, 이렇게 묻습니다. 맡기시면 질문 50개를 날마다 묻습니다.";
